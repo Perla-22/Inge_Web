@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+</head>
+<body>
+    <form onsubmit="validarLogin(event)">
+        <h2>Login</h2>
+        <label for="usuario">Usuario:</label><br>
+        <input type="text" id="usuario" name="usuario"><br><br>
+        <label for="password">Password:</label><br>
+        <input type="password" id="password" name="password"><br><br>
+        <button type="submit">Login</button><br><br>
+
+        <div id="mensaje"></div>
+
+        <a href="Crear_Cuenta.html">Crear cuenta</a><br>
+        <a href="Recu_Contra.html">Recuperar contraseña</a>
+    </form>
+
+    <script>
+        function validarLogin(event) {
+            event.preventDefault();
+
+            console.log("=== INICIO DE LA VALIDACIÓN ===");
+
+            // 1. Captura de valores
+            const usuario = document.getElementById("usuario").value.trim();
+            const password = document.getElementById("password").value;
+            const contenedorMensaje = document.getElementById("mensaje");
+
+            console.log("Paso 1: Valores capturados");
+            console.log("Usuario:", usuario);
+            console.log("Password:", password);
+
+            const errores = [];
+
+            // 2. Validación de correo electrónico
+            console.log("Paso 2: Validando formato de correo electrónico...");
+            const regexCorreo = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+            if (regexCorreo.test(usuario)) {
+                console.log("[OK] Formato de correo válido.");
+            } else {
+                console.log("[ERROR] Formato de correo inválido.");
+                errores.push("El usuario debe tener un formato de correo válido (ej. nombre@dominio.com).");
+            }
+
+            // 3. Validación de password
+            console.log("Paso 3: Validando requisitos de password...");
+
+            if (password.length >= 8) {
+                console.log(`[OK] Longitud válida (${password.length} caracteres).`);
+            } else {
+                console.log(`[ERROR] Longitud insuficiente (${password.length} caracteres; mínimo 8).`);
+                errores.push("El password debe tener mínimo 8 caracteres.");
+            }
+
+            if (/[A-ZÑ]/.test(password)) {
+                console.log("[OK] Contiene al menos una letra mayúscula.");
+            } else {
+                console.log("[ERROR] Falta al menos una letra mayúscula.");
+                errores.push("El password debe incluir al menos 1 letra mayúscula.");
+            }
+
+            if (/[a-zñ]/.test(password)) {
+                console.log("[OK] Contiene al menos una letra minúscula.");
+            } else {
+                console.log("[ERROR] Falta al menos una letra minúscula.");
+                errores.push("El password debe incluir al menos 1 letra minúscula.");
+            }
+
+            if (/[0-9]/.test(password)) {
+                console.log("[OK] Contiene al menos un número.");
+            } else {
+                console.log("[ERROR] Falta al menos un número.");
+                errores.push("El password debe incluir al menos 1 número.");
+            }
+
+            // 4. Resultado en pantalla y consola
+            console.log("Paso 4: Mostrando resultado final...");
+
+            if (errores.length === 0) {
+                console.log("[ÉXITO] Validación correcta.");
+                contenedorMensaje.innerHTML = "<p><strong>Validación exitosa:</strong> los formatos de usuario y password son correctos.</p>";
+            } else {
+                console.log(`[FALLO] Se encontraron ${errores.length} error(es) de formato.`);
+                let htmlErrores = "<p><strong>Error en los formatos:</strong></p><ul>";
+                for (const error of errores) {
+                    htmlErrores += `<li>${error}</li>`;
+                }
+                htmlErrores += "</ul>";
+                contenedorMensaje.innerHTML = htmlErrores;
+            }
+
+            console.log("=== FIN DE LA VALIDACIÓN ===");
+        }
+    </script>
+</body>
+</html>
